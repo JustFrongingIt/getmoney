@@ -3,128 +3,183 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>getmoney — pressure language lab</title>
+  <title>getmoney — language under pressure</title>
   <style>
     :root {
-      --bg: #0b0b0f;
-      --ink: #e6e6eb;
-      --muted: #8b8b98;
-      --accent: #9b8cff;
+      --bg: #0a0a0f;
+      --bg-soft: #11111a;
+      --ink: #e9e9f1;
+      --muted: #9a9ab0;
+      --accent: #9f8cff;
+      --accent-2: #6bffb3;
       --danger: #ff6b6b;
-      --ok: #6bff95;
-      --panel: #141420;
+      --border: #22223a;
+      --card: #141424;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      background: radial-gradient(1200px 800px at 10% 10%, #15152a, var(--bg));
+      min-height: 100vh;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background:
+        radial-gradient(1200px 800px at 10% 0%, #1b1b3a, transparent 60%),
+        radial-gradient(800px 600px at 90% 20%, #123025, transparent 55%),
+        var(--bg);
       color: var(--ink);
     }
+
     header {
-      padding: 24px 28px;
-      border-bottom: 1px solid #1f1f33;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
+      padding: 28px 32px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
       gap: 16px;
     }
+
     h1 {
-      font-size: 20px;
       margin: 0;
-      letter-spacing: 0.3px;
+      font-size: 22px;
+      letter-spacing: 0.4px;
     }
-    .tagline {
-      color: var(--muted);
+
+    .subtitle {
       font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
     }
+
+    .badge {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+
     main {
       display: grid;
-      grid-template-columns: 360px 1fr;
-      min-height: calc(100vh - 78px);
+      grid-template-columns: 340px 1fr;
+      min-height: calc(100vh - 86px);
     }
+
     aside {
-      border-right: 1px solid #1f1f33;
-      padding: 20px;
-      background: linear-gradient(180deg, #10101a, #0c0c14);
-    }
-    section {
       padding: 24px;
+      border-right: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--bg-soft), var(--bg));
     }
+
+    section {
+      padding: 28px;
+    }
+
     .card {
-      background: var(--panel);
-      border: 1px solid #1f1f33;
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      background: linear-gradient(180deg, #18182a, var(--card));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
     }
+
     .card h2 {
-      font-size: 14px;
-      margin: 0 0 8px 0;
-      color: #cfcfff;
+      font-size: 13px;
+      margin: 0 0 10px 0;
+      color: #d7d7ff;
+      letter-spacing: 0.3px;
     }
+
     .card p, .card li {
       font-size: 12px;
+      line-height: 1.55;
       color: var(--muted);
-      line-height: 1.5;
     }
-    .rules li { margin-bottom: 6px; }
-    .editor {
+
+    .card ul { padding-left: 18px; margin: 8px 0 0; }
+    .card li { margin-bottom: 6px; }
+
+    .lab {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 18px;
     }
+
     textarea {
       width: 100%;
-      min-height: 160px;
-      background: #0c0c14;
-      color: var(--ink);
-      border: 1px solid #24243d;
-      border-radius: 12px;
-      padding: 12px;
+      min-height: 170px;
       resize: vertical;
+      padding: 14px;
+      background: #0d0d18;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       font-size: 13px;
     }
+
     .controls {
       display: flex;
-      gap: 8px;
       flex-wrap: wrap;
-      margin-top: 8px;
+      gap: 8px;
+      margin-top: 10px;
     }
+
     button {
-      background: #1b1b2f;
+      appearance: none;
+      background: linear-gradient(180deg, #1f1f3a, #17172b);
+      border: 1px solid var(--border);
       color: var(--ink);
-      border: 1px solid #2b2b4a;
       border-radius: 999px;
-      padding: 8px 12px;
+      padding: 8px 14px;
       font-size: 12px;
       cursor: pointer;
+      transition: transform 0.05s ease, box-shadow 0.05s ease;
     }
-    button.primary { background: #2b2b5a; border-color: #3b3b7a; }
-    button.warn { background: #3a1b1b; border-color: #5a2b2b; color: #ffd1d1; }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+
+    button.primary {
+      border-color: #3a3a7a;
+      color: #dcdcff;
+    }
+
+    button.warn {
+      border-color: #5a2b2b;
+      color: #ffd1d1;
+      background: linear-gradient(180deg, #3a1b1b, #241010);
+    }
+
     .output {
-      background: #0c0c14;
-      border: 1px dashed #2b2b4a;
-      border-radius: 12px;
-      padding: 12px;
-      min-height: 160px;
-      white-space: pre-wrap;
+      min-height: 170px;
+      padding: 14px;
+      background: #0d0d18;
+      border: 1px dashed #33335a;
+      border-radius: 14px;
       font-size: 13px;
+      white-space: pre-wrap;
     }
-    .pill {
+
+    .status {
+      margin-top: 10px;
+      font-size: 11px;
       display: inline-block;
-      padding: 4px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 11px;
-      margin-right: 6px;
+      border: 1px solid var(--border);
     }
-    .ok { background: rgba(107,255,149,0.15); color: var(--ok); }
-    .bad { background: rgba(255,107,107,0.15); color: var(--danger); }
+
+    .stable { color: var(--accent-2); }
+    .pressurized { color: var(--accent); }
+    .volatile { color: var(--danger); }
+
     footer {
-      color: var(--muted);
+      padding: 14px 28px 28px;
       font-size: 11px;
-      padding: 12px 24px 24px 24px;
+      color: var(--muted);
     }
   </style>
 </head>
@@ -132,41 +187,42 @@
   <header>
     <div>
       <h1>getmoney</h1>
-      <div class="tagline">a pressure language that mutates inside words</div>
+      <div class="subtitle">a language that mutates inside words</div>
     </div>
-    <div class="pill ok">alpha grammar</div>
+    <div class="badge">alpha grammar</div>
   </header>
 
   <main>
     <aside>
       <div class="card">
         <h2>Core laws</h2>
-        <ul class="rules">
-          <li>Any segment of a word may be replaced</li>
-          <li>Mutations occur inside words, not around them</li>
-          <li>getmoney may itself be mutated</li>
+        <ul>
+          <li>Any internal segment may be replaced</li>
+          <li>Mutations occur inside words</li>
+          <li>getmoney itself is mutable</li>
           <li>Recursion increases pressure</li>
-          <li>Damage to getmoney changes tone</li>
         </ul>
       </div>
+
       <div class="card">
-        <h2>Registers</h2>
-        <p><span class="pill ok">functional</span> one mutation</p>
-        <p><span class="pill ok">pressurized</span> two mutations</p>
-        <p><span class="pill bad">volatile</span> three or more</p>
+        <h2>Pressure states</h2>
+        <p><strong>stable</strong> one mutation</p>
+        <p><strong>pressurized</strong> two mutations</p>
+        <p><strong>volatile</strong> three or more</p>
       </div>
+
       <div class="card">
         <h2>Taboo boundary</h2>
-        <p>If getmoney cannot be reconstructed, the word becomes socially radioactive</p>
+        <p>If getmoney can no longer be reconstructed, meaning collapses.</p>
       </div>
     </aside>
 
     <section>
       <div class="card">
         <h2>Mutation lab</h2>
-        <div class="editor">
+        <div class="lab">
           <div>
-            <textarea id="input" placeholder="enter a word or sentence">weekend</textarea>
+            <textarea id="input">weekend</textarea>
             <div class="controls">
               <button class="primary" onclick="mutate('insert')">insert getmoney</button>
               <button onclick="mutate('recurse')">recurse</button>
@@ -176,16 +232,14 @@
           </div>
           <div>
             <div id="output" class="output"></div>
-            <div class="controls">
-              <span id="status" class="pill ok">stable</span>
-            </div>
+            <div id="status" class="status stable">stable</div>
           </div>
         </div>
       </div>
 
       <div class="card">
         <h2>Notes</h2>
-        <p>This site is a living grammar. Add rules by using them. Stability emerges from repetition, not authority.</p>
+        <p>This grammar is not declared. It emerges through use. Repetition stabilizes meaning.</p>
       </div>
     </section>
   </main>
@@ -198,50 +252,51 @@
     function randomSlice(word) {
       if (word.length < 2) return [0, word.length];
       const a = Math.floor(Math.random() * (word.length - 1));
-      const b = Math.floor(Math.random() * (word.length - a)) + a + 1;
+      const b = Math.floor(Math.random() * (word.length - a - 1)) + a + 1;
       return [a, b];
     }
 
     function assess(word) {
-      const intact = word.includes('getmoney');
-      const damaged = /(g[^e]*m[^o]*n[^e]*y)/.test(word) && !intact;
-      let mutations = (word.match(/getmoney|gtmny|g.?m.?n.?y/gi) || []).length;
-      let status = 'stable';
-      let cls = 'ok';
-      if (mutations >= 2) status = 'pressurized';
-      if (mutations >= 3 || damaged) { status = 'volatile'; cls = 'bad'; }
-      return { status, cls };
+      const hits = word.match(/getmoney|gtmny|gmny/gi) || [];
+      let state = 'stable';
+      if (hits.length === 2) state = 'pressurized';
+      if (hits.length >= 3) state = 'volatile';
+      return state;
     }
 
     function mutate(mode) {
       const input = document.getElementById('input').value;
       let out = input;
 
+      if (!input || !input.trim()) return;
+
       if (mode === 'insert') {
         const [a, b] = randomSlice(input);
         out = input.slice(0, a) + 'getmoney' + input.slice(b);
       }
+
       if (mode === 'recurse') {
         if (out.includes('getmoney')) {
-          const idx = out.indexOf('getmoney');
-          const [a, b] = randomSlice('money');
-          out = out.slice(0, idx) + 'getm' + 'getmoney' + 'ey' + out.slice(idx + 8);
+          out = out.replace('money', 'mgetmoneyey');
         } else {
-          out = input + 'getmoney';
+          const [a, b] = randomSlice(input);
+          out = input.slice(0, a) + 'getmoney' + input.slice(b);
         }
       }
+
       if (mode === 'compress') {
-        out = out.replace(/getmoney/g, 'gtmny');
-      }
-      if (mode === 'damage') {
-        out = out.replace(/getmoney/g, 'gmny');
+        out = out.includes('getmoney') ? out.replace(/getmoney/g, 'gtmny') : input + 'gtmny';
       }
 
-      const { status, cls } = assess(out);
+      if (mode === 'damage') {
+        out = out.includes('getmoney') ? out.replace(/getmoney/g, 'gmny') : input + 'gmny';
+      }
+
+      const state = assess(out);
+      const statusEl = document.getElementById('status');
+      statusEl.textContent = state;
+      statusEl.className = 'status ' + state;
       document.getElementById('output').textContent = out;
-      const s = document.getElementById('status');
-      s.textContent = status;
-      s.className = 'pill ' + cls;
     }
   </script>
 </body>
